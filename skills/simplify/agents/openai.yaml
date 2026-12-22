@@ -1,0 +1,6 @@
+interface:
+  display_name: "Simplify"
+  short_description: "在代码任务收尾阶段执行精简清理协议，消除冗余改动并降低维护债务"
+  default_prompt: "使用 $simplify 按选定模式对当前任务的代码改动执行收尾精简与清理检查。"
+policy:
+  allow_implicit_invocation: false

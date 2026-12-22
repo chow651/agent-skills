@@ -1,0 +1,27 @@
+{
+  "aep": {
+    "category": "thinking",
+    "dependencies": [],
+    "implicit_invocation": false
+  },
+  "silly": {
+    "category": "thinking",
+    "dependencies": ["aep"],
+    "implicit_invocation": true
+  },
+  "notes-for-media": {
+    "category": "media",
+    "dependencies": [],
+    "implicit_invocation": true
+  },
+  "simplify": {
+    "category": "engineering",
+    "dependencies": [],
+    "implicit_invocation": false
+  },
+  "using-simplify": {
+    "category": "engineering",
+    "dependencies": ["simplify"],
+    "implicit_invocation": true
+  }
+}

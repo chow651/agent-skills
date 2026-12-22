@@ -1,0 +1,6 @@
+interface:
+  display_name: "Notes for Media"
+  short_description: "从视频或音频链接及本地媒体文件提取字幕、关键帧并生成结构化笔记"
+  default_prompt: "使用 $notes-for-media 将这个视频或音频整理为带关键帧与时间戳的结构化笔记。"
+policy:
+  allow_implicit_invocation: true
