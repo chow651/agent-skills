@@ -8,9 +8,15 @@ Modular **Agent Skills** collection for Codex, Claude Code, and OpenCode — bac
 | --- | --- | --- | --- | --- |
 | [`using-simplify`](skills/using-simplify/SKILL.md) | `engineering` | `simplify` | Yes | Finish-line router that inspects task diff signals and selects `Lite` / `Standard` / `Strict` cleanup mode before claiming completion. |
 | [`simplify`](skills/simplify/SKILL.md) | `engineering` | — | No | Finish-line code cleanup execution protocol to eliminate redundant abstractions and maintenance debt without drifting out of scope. |
+| [`diagnosing-blind-environments`](skills/diagnosing-blind-environments/SKILL.md) | `engineering` | — | Yes | Debugging methodology for opaque systems where signals are indirect — audits observation channels before blaming the subject, with a worked postmortem case. |
+| [`repo-judge`](skills/repo-judge/SKILL.md) | `engineering` | — | Yes | Repository-wide functional coupling analysis based on Nam P. Suh's Axiomatic Design Independence Axiom, producing a `DP × FR` design matrix and structural diagnosis. |
 | [`notes-for-media`](skills/notes-for-media/SKILL.md) | `media` | — | Yes | Progressive-disclosure pipeline turning YouTube, Bilibili, podcasts, or local video/audio into structured notes via `yt-dlp`, `faster-whisper`, keyframe extraction, and LLM summarization. |
 | [`aep`](skills/aep/SKILL.md) | `thinking` | — | No | Explains concepts through causal relationships, boundary conditions, and transferable mental models rather than surface definitions. |
 | [`silly`](skills/silly/SKILL.md) | `thinking` | `aep` | Yes | Combines with `aep` to pressure-test decisions, incentives, hidden costs, and exit conditions. |
+
+## Companion Projects
+
+- **[reasoning-anything](https://github.com/chow651/reasoning-anything)** — Standalone multi-engine formal reasoning workbench & Agent Skill compiling rules, constraints, protocols, and uncertainty into solver-checked `AuditCertificate` outputs (`Z3`, `OR-Tools CP-SAT`, `Clingo ASP`, `SymPy`, `SciPy HiGHS`, Bayes/EVPI, Nash, Causal).
 
 ## Quick Start
 
@@ -64,12 +70,14 @@ python -m unittest discover -s tests -v
 
 ```text
 skills/
-├── manifest.json          # Skill registry, categories, dependencies, and policies
-├── aep/                   # Causal explanation & mental-model skill
-├── silly/                 # Decision & tradeoff analysis skill (depends on aep)
-├── notes-for-media/       # Video/audio -> structured notes pipeline + transcribe.py
-├── simplify/              # Code-task closure cleanup protocol
-└── using-simplify/        # Closure signal router (depends on simplify)
+├── manifest.json                   # Skill registry, categories, dependencies, and policies
+├── aep/                            # Causal explanation & mental-model skill
+├── silly/                          # Decision & tradeoff analysis skill (depends on aep)
+├── diagnosing-blind-environments/  # Observation-channel-first debugging + worked case
+├── repo-judge/                     # Axiomatic Design DP×FR repository coupling audit
+├── notes-for-media/                # Video/audio -> structured notes pipeline + transcribe.py
+├── simplify/                       # Code-task closure cleanup protocol
+└── using-simplify/                 # Closure signal router (depends on simplify)
 scripts/
 ├── install.py             # Multi-host installer with backup & rollback
 └── check.py               # Schema, dependency, and local-link validator

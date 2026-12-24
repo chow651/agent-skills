@@ -1,0 +1,6 @@
+interface:
+  display_name: "Diagnosing Blind Environments"
+  short_description: "Diagnose blind systems by verifying observation channels first"
+  default_prompt: "Use $diagnosing-blind-environments to audit observation channels and separate subject failures from diagnostic channel failures."
+policy:
+  allow_implicit_invocation: true

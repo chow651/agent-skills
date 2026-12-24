@@ -9,6 +9,16 @@
     "dependencies": ["aep"],
     "implicit_invocation": true
   },
+  "diagnosing-blind-environments": {
+    "category": "engineering",
+    "dependencies": [],
+    "implicit_invocation": true
+  },
+  "repo-judge": {
+    "category": "engineering",
+    "dependencies": [],
+    "implicit_invocation": true
+  },
   "notes-for-media": {
     "category": "media",
     "dependencies": [],

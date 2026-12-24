@@ -1,0 +1,6 @@
+interface:
+  display_name: "Repo Judge"
+  short_description: "基于公理设计独立公理分析软件仓库功能耦合，输出 DP×FR 设计矩阵图与解读"
+  default_prompt: "使用 $repo-judge 基于公理设计独立公理分析当前仓库的功能耦合，输出行 DP、列 FR 的设计矩阵图与解读。"
+policy:
+  allow_implicit_invocation: true

@@ -31,10 +31,23 @@ class InstallTests(unittest.TestCase):
 
     def test_claude_adapter_sets_disable_model_invocation_for_explicit_skills(self):
         result = installer.install("claude", self.target)
-        self.assertEqual(set(result["skills"]), {"aep", "silly", "notes-for-media", "simplify", "using-simplify"})
+        self.assertEqual(
+            set(result["skills"]),
+            {
+                "aep",
+                "silly",
+                "diagnosing-blind-environments",
+                "repo-judge",
+                "notes-for-media",
+                "simplify",
+                "using-simplify",
+            },
+        )
         self.assertIn("disable-model-invocation: true", (self.target / "aep/SKILL.md").read_text(encoding="utf-8"))
         self.assertIn("disable-model-invocation: true", (self.target / "simplify/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "silly/SKILL.md").read_text(encoding="utf-8"))
+        self.assertNotIn("disable-model-invocation", (self.target / "diagnosing-blind-environments/SKILL.md").read_text(encoding="utf-8"))
+        self.assertNotIn("disable-model-invocation", (self.target / "repo-judge/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "notes-for-media/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "using-simplify/SKILL.md").read_text(encoding="utf-8"))
 
@@ -44,6 +57,12 @@ class InstallTests(unittest.TestCase):
         self.assertEqual(result["skills"], ["notes-for-media"])
         self.assertTrue((self.target / "notes-for-media/scripts/transcribe.py").is_file())
         self.assertFalse((self.target / "aep").exists())
+
+    def test_engineering_skills_include_references(self):
+        result = installer.install("codex", self.target, ["diagnosing-blind-environments", "repo-judge"])
+        self.assertEqual(result["skills"], ["diagnosing-blind-environments", "repo-judge"])
+        self.assertTrue((self.target / "diagnosing-blind-environments/references/case-hackertube.md").is_file())
+        self.assertTrue((self.target / "repo-judge/references/matrix-method.md").is_file())
 
     def test_dry_run_creates_nothing(self):
         result = installer.install("codex", self.target, ["silly"], dry_run=True)
