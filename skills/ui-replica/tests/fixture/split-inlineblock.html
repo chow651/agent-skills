@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>split fixture: inline-block characters</title>
+<style>
+  html, body { margin: 0; background: #fff; font-family: sans-serif; }
+  #h { margin: 0; padding: 40px 20px; font-size: 44px; font-weight: 400; letter-spacing: -1px; white-space: nowrap; }
+  /* Every character in its own inline-level box: this is what breaks kerning. */
+  #h .ch { display: inline-block; }
+</style>
+</head>
+<body>
+  <h2 id="h"><span class="ch">T</span><span class="ch">h</span><span class="ch">e</span> <span class="ch">f</span><span class="ch">o</span><span class="ch">u</span><span class="ch">n</span><span class="ch">d</span><span class="ch">a</span><span class="ch">t</span><span class="ch">i</span><span class="ch">o</span><span class="ch">n</span> <span class="ch">f</span><span class="ch">o</span><span class="ch">r</span> <span class="ch">y</span><span class="ch">o</span><span class="ch">u</span><span class="ch">r</span> <span class="ch">s</span><span class="ch">o</span><span class="ch">f</span><span class="ch">t</span><span class="ch">w</span><span class="ch">a</span><span class="ch">r</span><span class="ch">e</span> <span class="ch">f</span><span class="ch">a</span><span class="ch">c</span><span class="ch">t</span><span class="ch">o</span><span class="ch">r</span><span class="ch">y</span></h2>
+</body>
+</html>

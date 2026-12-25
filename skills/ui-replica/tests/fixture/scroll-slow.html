@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>scroll fixture — slow reveal</title>
+<style>
+  body { margin: 0; font: 16px system-ui, sans-serif; background: #f9f9f9; }
+  .spacer { height: 1200px; background: #e6e6e3; }
+  .pinned { position: sticky; top: 0; height: 60px; background: #c0392b; }
+  /* Same reveal, 700ms instead of 400ms: the scroll trigger must catch this.
+     translateY is 40px instead of 24px. */
+  .reveal {
+    width: 300px; height: 120px; margin: 24px;
+    background: #333; color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; transform: translateY(40px);
+    transition: opacity 700ms linear, transform 700ms linear;
+  }
+  .reveal.is-visible { opacity: 1; transform: translateY(0); }
+  .after { height: 900px; background: #dddddd; }
+</style>
+</head>
+<body>
+  <div class="spacer"></div>
+  <div class="pinned"></div>
+  <div class="reveal">reveal</div>
+  <div class="after"></div>
+  <script>
+    const el = document.querySelector('.reveal');
+    new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting) el.classList.add('is-visible');
+    }, { threshold: 0.15 }).observe(el);
+  </script>
+</body>
+</html>

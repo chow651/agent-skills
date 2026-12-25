@@ -38,6 +38,7 @@ class InstallTests(unittest.TestCase):
                 "silly",
                 "diagnosing-blind-environments",
                 "repo-judge",
+                "ui-replica",
                 "notes-for-media",
                 "simplify",
                 "using-simplify",
@@ -48,6 +49,7 @@ class InstallTests(unittest.TestCase):
         self.assertNotIn("disable-model-invocation", (self.target / "silly/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "diagnosing-blind-environments/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "repo-judge/SKILL.md").read_text(encoding="utf-8"))
+        self.assertNotIn("disable-model-invocation", (self.target / "ui-replica/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "notes-for-media/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "using-simplify/SKILL.md").read_text(encoding="utf-8"))
 
@@ -59,10 +61,12 @@ class InstallTests(unittest.TestCase):
         self.assertFalse((self.target / "aep").exists())
 
     def test_engineering_skills_include_references(self):
-        result = installer.install("codex", self.target, ["diagnosing-blind-environments", "repo-judge"])
-        self.assertEqual(result["skills"], ["diagnosing-blind-environments", "repo-judge"])
+        result = installer.install("codex", self.target, ["diagnosing-blind-environments", "repo-judge", "ui-replica"])
+        self.assertEqual(result["skills"], ["diagnosing-blind-environments", "repo-judge", "ui-replica"])
         self.assertTrue((self.target / "diagnosing-blind-environments/references/case-hackertube.md").is_file())
         self.assertTrue((self.target / "repo-judge/references/matrix-method.md").is_file())
+        self.assertTrue((self.target / "ui-replica/scripts/motion.mjs").is_file())
+        self.assertTrue((self.target / "ui-replica/THIRD_PARTY_NOTICES.md").is_file())
 
     def test_dry_run_creates_nothing(self):
         result = installer.install("codex", self.target, ["silly"], dry_run=True)

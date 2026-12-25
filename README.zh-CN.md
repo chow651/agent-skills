@@ -12,6 +12,7 @@
 | [`simplify`](skills/simplify/SKILL.md) | `engineering` | — | 在不改无关代码的前提下，清理这次任务留下的多余复杂度。 |
 | [`diagnosing-blind-environments`](skills/diagnosing-blind-environments/SKILL.md) | `engineering` | — | 排查黑盒系统时的检查清单：日志、回调或探针没反应时，先确认观测通道有没有坏，再去怪被测程序。附[实际排查记录](skills/diagnosing-blind-environments/references/case-hackertube.md)。 |
 | [`repo-judge`](skills/repo-judge/SKILL.md) | `engineering` | — | 用公理设计（行是设计参数 DP，列是功能需求 FR）分析整个仓库的功能耦合，输出矩阵图和说明。 |
+| [`ui-replica`](skills/ui-replica/SKILL.md) | `frontend` | — | 用自带的 Playwright/CDP 脚本（`probe`、`capture`、`verify`）实测布局、色值和逐帧动效，从网页、截图或录屏复刻 UI 并提取可复用组件包。 |
 | [`notes-for-media`](skills/notes-for-media/SKILL.md) | `media` | — | 用 `yt-dlp`、`faster-whisper`、关键帧提取和总结，把视频/音频链接或本地文件整理成 Markdown 笔记。 |
 | [`aep`](skills/aep/SKILL.md) | `thinking` | — | 解释概念时讲清条件、因果和机制，不只背定义。 |
 | [`silly`](skills/silly/SKILL.md) | `thinking` | `aep` | 拆解现实选择时的代价、激励和退路。 |

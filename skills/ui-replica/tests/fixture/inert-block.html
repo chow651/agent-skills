@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>inert control: transform on an inline-block box</title>
+<style>
+  html, body { margin: 0; background: #fff; font-family: sans-serif; }
+  .area { width: 320px; height: 220px; padding: 40px; }
+  /* The same motion on a box that can paint it: this one must verify clean. */
+  #dot { display: inline-block; font-size: 40px; transition: transform 400ms linear; }
+  .area:hover #dot { transform: translateY(48px); }
+</style>
+</head>
+<body>
+  <div class="area"><span id="dot">A</span></div>
+</body>
+</html>

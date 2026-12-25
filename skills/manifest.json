@@ -19,6 +19,11 @@
     "dependencies": [],
     "implicit_invocation": true
   },
+  "ui-replica": {
+    "category": "frontend",
+    "dependencies": [],
+    "implicit_invocation": true
+  },
   "notes-for-media": {
     "category": "media",
     "dependencies": [],

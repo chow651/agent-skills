@@ -1,0 +1,21 @@
+{
+  "name": "@easy-loop/ui-replica-scripts",
+  "private": true,
+  "type": "module",
+  "description": "Capture, verification and kit extraction tooling for the ui-replica skill.",
+  "scripts": {
+    "discover": "node motion.mjs discover",
+    "probe": "node motion.mjs probe",
+    "capture": "node motion.mjs capture",
+    "video": "node motion.mjs video",
+    "verify": "node motion.mjs verify",
+    "test": "node --test ../tests/verify.test.mjs ../tests/scroll-axis.test.mjs ../tests/video.test.mjs ../tests/matrix.test.mjs ../tests/interaction.test.mjs ../tests/e2e.test.mjs",
+    "test:unit": "node --test ../tests/verify.test.mjs ../tests/scroll-axis.test.mjs ../tests/video.test.mjs ../tests/matrix.test.mjs",
+    "test:e2e": "node --test ../tests/interaction.test.mjs ../tests/e2e.test.mjs"
+  },
+  "dependencies": {
+    "pixelmatch": "^5.3.0",
+    "playwright-core": "^1.49.1",
+    "pngjs": "^7.0.0"
+  }
+}

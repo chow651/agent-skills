@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>drag fixture: knob follows the pointer while held</title>
+<style>
+  html, body { margin: 0; background: #fff; font-family: sans-serif; }
+  body { padding: 60px; }
+  #knob { width: 80px; height: 80px; border-radius: 50%; background: #111; color: #fff; display: grid; place-items: center; font-size: 12px; user-select: none; }
+</style>
+</head>
+<body>
+  <div id="knob">DRAG</div>
+  <script>
+    const knob = document.getElementById('knob');
+    let down = false;
+    let startX = 0;
+    knob.addEventListener('mousedown', (e) => { down = true; startX = e.clientX; e.preventDefault(); });
+    addEventListener('mousemove', (e) => {
+      if (!down) return;
+      knob.style.transform = `translateX(${e.clientX - startX}px)`;
+    });
+    addEventListener('mouseup', () => { down = false; });
+  </script>
+</body>
+</html>

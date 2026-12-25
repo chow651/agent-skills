@@ -12,6 +12,7 @@ English | [简体中文](README.zh-CN.md)
 | [`simplify`](skills/simplify/SKILL.md) | `engineering` | — | Runs the cleanup pass to remove leftover complexity from the current task without touching unrelated code. |
 | [`diagnosing-blind-environments`](skills/diagnosing-blind-environments/SKILL.md) | `engineering` | — | Checklist for debugging systems where you cannot inspect internal state directly; check whether logs/callbacks/beacons are broken before blaming the target. Includes a [worked example](skills/diagnosing-blind-environments/references/case-hackertube.md). |
 | [`repo-judge`](skills/repo-judge/SKILL.md) | `engineering` | — | Analyzes coupling across a repository using Axiomatic Design (rows = design parameters, columns = functional requirements) and outputs a matrix diagram with an explanation. |
+| [`ui-replica`](skills/ui-replica/SKILL.md) | `frontend` | — | Replicates a web UI or motion sequence from a live URL, screenshot, or recording using Playwright/CDP measurements (`probe`, `capture`, `verify`) and extracts a reusable kit. |
 | [`notes-for-media`](skills/notes-for-media/SKILL.md) | `media` | — | Turns video/audio URLs or local files into Markdown notes using `yt-dlp`, `faster-whisper`, keyframe extraction, and LLM summarization. |
 | [`aep`](skills/aep/SKILL.md) | `thinking` | — | Explains a concept by tracing how conditions and mechanisms actually connect, instead of reciting textbook definitions. |
 | [`silly`](skills/silly/SKILL.md) | `thinking` | `aep` | Breaks down a decision by surfacing hidden costs, incentives, and exit conditions. |

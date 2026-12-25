@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>shadow fixture: an element inside an open shadow root</title>
+</head>
+<body style="margin:0;background:#fff">
+  <div id="host"></div>
+  <script>
+    // Rendered, animated, and invisible to document.querySelector. A capture that only uses
+    // page.locator reports "selector not found" here.
+    const root = document.getElementById('host').attachShadow({ mode: 'open' });
+    root.innerHTML = `<style>
+      #box { width: 200px; height: 100px; background: #111; margin: 80px; transition: transform 300ms linear; }
+    </style><div id="box"></div>`;
+    requestAnimationFrame(() => {
+      root.getElementById('box').style.transform = 'translateX(60px)';
+    });
+  </script>
+</body>
+</html>

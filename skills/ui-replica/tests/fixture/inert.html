@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>inert fixture: transform on an inline box</title>
+<style>
+  html, body { margin: 0; background: #fff; font-family: sans-serif; }
+  .area { width: 320px; height: 220px; padding: 40px; }
+  /* A non-replaced inline box takes the transform, interpolates it, and never paints it.
+     getComputedStyle still reports the matrix moving, which is the trap. */
+  #dot { display: inline; font-size: 40px; transition: transform 400ms linear; }
+  .area:hover #dot { transform: translateY(48px); }
+</style>
+</head>
+<body>
+  <div class="area"><span id="dot">A</span></div>
+</body>
+</html>

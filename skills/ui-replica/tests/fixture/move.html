@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>move fixture: pointer-driven parallax</title>
+<style>
+  html, body { margin: 0; background: #fff; font-family: sans-serif; }
+  body { padding: 60px; }
+  #box { width: 320px; height: 200px; background: #111; color: #fff; font-size: 24px; display: grid; place-items: center; will-change: transform; }
+</style>
+</head>
+<body>
+  <div id="box">MOVE</div>
+  <script>
+    // The element follows the pointer's absolute x: a move trigger has to sample the path,
+    // not just land on the target once.
+    const box = document.getElementById('box');
+    addEventListener('mousemove', (e) => {
+      box.style.transform = `translateX(${Math.round(e.clientX)}px)`;
+    });
+  </script>
+</body>
+</html>

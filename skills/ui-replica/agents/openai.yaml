@@ -1,0 +1,6 @@
+interface:
+  display_name: "UI Replica"
+  short_description: "Replicate web UI and motion using Playwright/CDP measurements"
+  default_prompt: "Use $ui-replica to measure the reference page or recording and verify the clone with Playwright/CDP."
+policy:
+  allow_implicit_invocation: true
