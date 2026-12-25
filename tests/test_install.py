@@ -23,12 +23,6 @@ class InstallTests(unittest.TestCase):
         self.assertIn("allow_implicit_invocation: false", (self.target / "aep/agents/openai.yaml").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "aep/SKILL.md").read_text(encoding="utf-8"))
 
-    def test_using_simplify_installs_simplify_dependency(self):
-        result = installer.install("codex", self.target, ["using-simplify"])
-        self.assertEqual(result["skills"], ["simplify", "using-simplify"])
-        self.assertTrue((self.target / "simplify/SKILL.md").is_file())
-        self.assertTrue((self.target / "using-simplify/SKILL.md").is_file())
-
     def test_claude_adapter_sets_disable_model_invocation_for_explicit_skills(self):
         result = installer.install("claude", self.target)
         self.assertEqual(
@@ -40,18 +34,14 @@ class InstallTests(unittest.TestCase):
                 "repo-judge",
                 "ui-replica",
                 "notes-for-media",
-                "simplify",
-                "using-simplify",
             },
         )
         self.assertIn("disable-model-invocation: true", (self.target / "aep/SKILL.md").read_text(encoding="utf-8"))
-        self.assertIn("disable-model-invocation: true", (self.target / "simplify/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "silly/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "diagnosing-blind-environments/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "repo-judge/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "ui-replica/SKILL.md").read_text(encoding="utf-8"))
         self.assertNotIn("disable-model-invocation", (self.target / "notes-for-media/SKILL.md").read_text(encoding="utf-8"))
-        self.assertNotIn("disable-model-invocation", (self.target / "using-simplify/SKILL.md").read_text(encoding="utf-8"))
 
     def test_opencode_default_target_and_single_skill_install(self):
         self.assertEqual(installer.default_target("opencode").parts[-3:], (".config", "opencode", "skills"))

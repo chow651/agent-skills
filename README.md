@@ -8,8 +8,6 @@ English | [简体中文](README.zh-CN.md)
 
 | Skill | Category | Depends on | What it does |
 | --- | --- | --- | --- |
-| [`using-simplify`](skills/using-simplify/SKILL.md) | `engineering` | `simplify` | Checks the diff when a coding task is wrapping up and decides whether cleanup is needed (`Lite` / `Standard` / `Strict`). |
-| [`simplify`](skills/simplify/SKILL.md) | `engineering` | — | Runs the cleanup pass to remove leftover complexity from the current task without touching unrelated code. |
 | [`diagnosing-blind-environments`](skills/diagnosing-blind-environments/SKILL.md) | `engineering` | — | Checklist for debugging systems where you cannot inspect internal state directly; check whether logs/callbacks/beacons are broken before blaming the target. Includes a [worked example](skills/diagnosing-blind-environments/references/case-hackertube.md). |
 | [`repo-judge`](skills/repo-judge/SKILL.md) | `engineering` | — | Analyzes coupling across a repository using Axiomatic Design (rows = design parameters, columns = functional requirements) and outputs a matrix diagram with an explanation. |
 | [`ui-replica`](skills/ui-replica/SKILL.md) | `frontend` | — | Replicates a web UI or motion sequence from a live URL, screenshot, or recording using Playwright/CDP measurements (`probe`, `capture`, `verify`) and extracts a reusable kit. |
@@ -34,12 +32,12 @@ python scripts/install.py --client claude --replace
 python scripts/install.py --client opencode --replace
 
 # Install one skill (dependencies are added automatically)
-python scripts/install.py --client claude --skill using-simplify
 python scripts/install.py --client codex --skill silly
+python scripts/install.py --client claude --skill ui-replica
 python scripts/install.py --client opencode --skill repo-judge
 ```
 
-Skills marked `implicit_invocation: false` in `skills/manifest.json` (`aep`, `simplify`) are only triggered when you invoke them explicitly; the installer adds `disable-model-invocation: true` automatically when installing for Claude Code.
+Skills marked `implicit_invocation: false` in `skills/manifest.json` (`aep`) are only triggered when you invoke them explicitly; the installer adds `disable-model-invocation: true` automatically when installing for Claude Code.
 
 ## Check & Test
 

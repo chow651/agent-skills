@@ -28,15 +28,5 @@
     "category": "media",
     "dependencies": [],
     "implicit_invocation": true
-  },
-  "simplify": {
-    "category": "engineering",
-    "dependencies": [],
-    "implicit_invocation": false
-  },
-  "using-simplify": {
-    "category": "engineering",
-    "dependencies": ["simplify"],
-    "implicit_invocation": true
   }
 }

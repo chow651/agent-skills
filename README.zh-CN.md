@@ -8,8 +8,6 @@
 
 | Skill | 分类 | 依赖 | 做什么用 |
 | --- | --- | --- | --- |
-| [`using-simplify`](skills/using-simplify/SKILL.md) | `engineering` | `simplify` | 代码任务快结束时看改动范围，决定要不要做收尾清理（`Lite` / `Standard` / `Strict`）。 |
-| [`simplify`](skills/simplify/SKILL.md) | `engineering` | — | 在不改无关代码的前提下，清理这次任务留下的多余复杂度。 |
 | [`diagnosing-blind-environments`](skills/diagnosing-blind-environments/SKILL.md) | `engineering` | — | 排查黑盒系统时的检查清单：日志、回调或探针没反应时，先确认观测通道有没有坏，再去怪被测程序。附[实际排查记录](skills/diagnosing-blind-environments/references/case-hackertube.md)。 |
 | [`repo-judge`](skills/repo-judge/SKILL.md) | `engineering` | — | 用公理设计（行是设计参数 DP，列是功能需求 FR）分析整个仓库的功能耦合，输出矩阵图和说明。 |
 | [`ui-replica`](skills/ui-replica/SKILL.md) | `frontend` | — | 用自带的 Playwright/CDP 脚本（`probe`、`capture`、`verify`）实测布局、色值和逐帧动效，从网页、截图或录屏复刻 UI 并提取可复用组件包。 |
@@ -34,12 +32,12 @@ python scripts/install.py --client claude --replace
 python scripts/install.py --client opencode --replace
 
 # 只装单个 skill（有依赖的会自动带上）
-python scripts/install.py --client claude --skill using-simplify
 python scripts/install.py --client codex --skill silly
+python scripts/install.py --client claude --skill ui-replica
 python scripts/install.py --client opencode --skill repo-judge
 ```
 
-在 `skills/manifest.json` 里标为 `implicit_invocation: false` 的 skill（`aep`、`simplify`）默认只允许手动调用；给 Claude Code 安装时脚本会自动往 frontmatter 里加上 `disable-model-invocation: true`。
+在 `skills/manifest.json` 里标为 `implicit_invocation: false` 的 skill（`aep`）默认只允许手动调用；给 Claude Code 安装时脚本会自动往 frontmatter 里加上 `disable-model-invocation: true`。
 
 ## 校验与测试
 
